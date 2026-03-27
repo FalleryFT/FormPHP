@@ -1,31 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Form Tailwind</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <title>Form Sederhana</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: block;
+            margin: 10px auto;
+        }
+    </style>
 </head>
-<body class="bg-gray-100 flex justify-center items-center h-screen">
+<body>
 
-<div class="bg-white p-8 rounded-2xl shadow-lg w-96">
-    <h2 class="text-xl font-bold mb-4 text-center">Form Input</h2>
-
-    <form method="POST" action="proses.php" class="space-y-4">
-        <input type="text" name="nama" placeholder="Nama"
-            class="w-full p-2 border rounded-lg"
-            required minlength="3">
-
-        <input type="text" name="nohp" placeholder="No HP"
-            class="w-full p-2 border rounded-lg"
-            required pattern="[0-9]{10,15}">
-
-        <textarea name="alamat" placeholder="Alamat"
-            class="w-full p-2 border rounded-lg"
-            required minlength="5"></textarea>
-
-        <button type="submit"
-            class="w-full bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600">
-            Submit
-        </button>
+<div class="container">
+    <form method="POST" action="proses.php">
+        <input type="text" name="nama" placeholder="Nama Depan" required>
+        <input type="text" name="nama_belakang" placeholder="Nama Belakang" required>
+        <input type="text" name="phone" placeholder="No HP" required>
+        <textarea name="alamat" placeholder="Alamat" required></textarea>
+        <button type="submit">Submit</button>
     </form>
 </div>
 

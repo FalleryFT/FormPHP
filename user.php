@@ -1,42 +1,24 @@
 <?php
 class User {
-    private $nama;
-    private $nohp;
-    private $alamat;
+    public $nama;
+    public $nama_belakang;
+    public $phone;
+    public $alamat;
 
-    public function __construct($nama, $nohp, $alamat) {
-        $this->nama = htmlspecialchars($nama);
-        $this->nohp = htmlspecialchars($nohp);
-        $this->alamat = htmlspecialchars($alamat);
+    public function __construct($nama, $nama_belakang, $phone, $alamat) {
+        $this->nama = $nama;
+        $this->nama_belakang = $nama_belakang;
+        $this->phone = $phone;
+        $this->alamat = $alamat;
     }
 
-    // Getter (optional, biar lebih proper OOP)
-    public function getNama() {
-        return $this->nama;
-    }
-
-    public function getNohp() {
-        return $this->nohp;
-    }
-
-    public function getAlamat() {
-        return $this->alamat;
-    }
-
-    // Output dengan tampilan Tailwind
-    public function tampilkan() {
+    public function tampilData() {
         return "
-        <div class='max-w-md mx-auto mt-10 bg-white shadow-lg rounded-2xl p-6'>
-            <h2 class='text-xl font-bold text-gray-800 mb-4'>Data User</h2>
-            
-            <p class='text-gray-600'><span class='font-semibold'>Nama:</span> {$this->nama}</p>
-            <p class='text-gray-600'><span class='font-semibold'>No HP:</span> {$this->nohp}</p>
-            <p class='text-gray-600'><span class='font-semibold'>Alamat:</span> {$this->alamat}</p>
-
-            <a href='index.php' 
-               class='block mt-4 text-center bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600'>
-               Kembali
-            </a>
+        <div style='margin-top:20px;'>
+            <p>Hi, my name is {$this->nama} {$this->nama_belakang}</p>
+            <p>Phone Number : {$this->phone}</p>
+            <p>Address : {$this->alamat}</p>
+            <a href='index.php'>Reset</a>
         </div>
         ";
     }

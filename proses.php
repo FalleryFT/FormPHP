@@ -1,34 +1,44 @@
 <?php
-require_once 'User.php';
+include 'User.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $nama = trim($_POST['nama']);
-    $nohp = trim($_POST['nohp']);
-    $alamat = trim($_POST['alamat']);
 
-    // VALIDASI
-    $errors = [];
+    $nama = $_POST['nama'];
+    $nama_belakang = $_POST['nama_belakang'];
+    $phone = $_POST['phone'];
+    $alamat = $_POST['alamat'];
 
-    if (empty($nama)) {
-        $errors[] = "Nama wajib diisi";
-    }
-
-    if (!preg_match('/^[0-9]{10,15}$/', $nohp)) {
-        $errors[] = "No HP harus angka (10-15 digit)";
-    }
-
-    if (strlen($alamat) < 5) {
-        $errors[] = "Alamat minimal 5 karakter";
-    }
-
-    if (!empty($errors)) {
-        foreach ($errors as $err) {
-            echo "<p style='color:red;'>$err</p>";
-        }
-        echo "<a href='index.php'>Kembali</a>";
-    } else {
-        $user = new User($nama, $nohp, $alamat);
-        echo $user->tampilkan();
-    }
+    $user = new User($nama, $nama_belakang, $phone, $alamat);
 }
 ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Input</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <?php
+        echo $user->tampilData();
+    ?>
+</div>
+
+</body>
+</html>
